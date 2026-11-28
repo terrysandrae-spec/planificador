@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto 7 días para una sustentación exitosa</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: cálida, cercana, de entrenadora; Sandra te acompaña día a día.
+IDEA: una carrera de 7 estaciones: el tesista entrena como maratonista hasta su meta.
+PICTURE: el camino de la maratón con 7 estaciones y bandera de meta.
+COLOUR and TYPE: crema, turquesa, dorado y azul marino de la marca; Baloo 2 + Nunito, firma en Caveat.
+LAYOUT: tipo app, primero celular; menú inferior Mapa · Hoy · Mi cuaderno.
+*/
+:root{--tq:#1B9C9C;--tqd:#127373;--gd:#F5A623;--nv:#16324F;--cr:#FFF8E7;--mt:#E8F5F3;--bd:#EED9AE;--ink:#16324F;--soft:#5b6b7d;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--cr);color:var(--ink)}
+body{margin:0;font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3,.baloo{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.1;text-wrap:balance}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.card{background:#fff;border:1.5px solid var(--bd);border-radius:22px;padding:20px;box-shadow:0 6px 22px -14px rgba(22,50,79,.35)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.p-men{background:#d7eded;color:var(--tqd)}.p-ent{background:#fdeccb;color:#8a5a00}.p-eq{background:var(--mt);color:var(--tq)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--gd);color:#fff;font-weight:800;display:grid;place-items:center;font-family:'Baloo 2'}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:800;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;text-decoration:none;font-size:16px}
+.btn:active{transform:scale(.97)}
+.btn-tq{background:var(--tq);color:#fff;box-shadow:0 8px 18px -10px var(--tq)}
+.btn-gd{background:var(--gd);color:#fff;box-shadow:0 8px 18px -10px var(--gd)}
+.btn-ol{background:#fff;color:var(--nv);border:1.5px solid var(--bd)}
+.btn-sm{min-height:38px;padding:6px 14px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+label.f{display:block;font-weight:800;margin:14px 0 6px;font-size:15px}
+textarea,input[type=text],input[type=number]{width:100%;font:16px/1.5 Nunito,sans-serif;border:1.5px solid #e6dcc6;border-radius:14px;padding:10px 14px;background:#fffdf8;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--tq);background:#fff;outline:none}
+.ej{background:var(--mt);border-radius:14px;padding:10px 14px;font-size:14.5px;color:#1f4b4b;margin-top:6px}
+.ej b{color:var(--tqd)}
+.tag-ej{display:inline-block;font-size:12px;font-weight:800;background:#fff;color:var(--tqd);border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.aja{background:linear-gradient(135deg,#fff3d6,#fff);border:1.5px dashed var(--gd);border-radius:18px;padding:16px 18px}
+.quote{font-family:Caveat,cursive;font-size:26px;line-height:1.2;color:var(--tqd)}
+.muted{color:var(--soft)}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 14s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.1)}}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--bd);display:flex;justify-content:center;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;max-width:200px;background:none;border:0;padding:10px 4px 12px;font-weight:800;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;cursor:pointer}
+.nav button.on{color:var(--tq)}
+.nav svg{width:24px;height:24px}
+.wa{background:#25a35a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;display:inline-flex;gap:8px;align-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);text-decoration:none;font-size:16px;min-height:48px}
+.wa svg{width:22px;height:22px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.steps button{flex:none;border:1.5px solid var(--bd);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;color:var(--soft);cursor:pointer;white-space:nowrap}
+.steps button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.steps button.ok{border-color:var(--tq);color:var(--tq)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1.5px solid #eee3cc;background:#fff;cursor:pointer;margin-bottom:8px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--tq);flex:none;margin-top:1px}
+.chk.done{background:var(--mt);border-color:#bfe3df}
+.face{background:#fff;border:2px solid #eee3cc;border-radius:16px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--soft)}
+.face.on{border-color:var(--tq);background:var(--mt);color:var(--tqd)}
+.face svg{width:40px;height:40px}
+.sem button{border:1.5px solid #e3dccb;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sem button.on.g{background:#e3f4ea;border-color:#3aa66b;color:#1f6e43}
+.sem button.on.y{background:#fff3d1;border-color:var(--gd);color:#8a5a00}
+.sem button.on.n{background:#eef0f3;border-color:#8b97a5;color:#4a5765}
+.timer{font-family:'Baloo 2';font-weight:800;font-variant-numeric:tabular-nums;font-size:22px;color:var(--nv);white-space:nowrap}
+.bar{height:10px;border-radius:999px;background:#f1ead8;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),var(--gd));border-radius:999px;transition:width .4s}
+mark.ok{background:#c9ece6;color:var(--tqd);padding:0 3px;border-radius:5px}
+.modal{position:fixed;inset:0;background:rgba(22,50,79,.45);z-index:60;display:grid;place-items:center;padding:18px}
+.badge svg{filter:drop-shadow(0 8px 14px rgba(22,50,79,.2))}
+.breath{width:180px;height:180px;margin:10px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd3cc,var(--tq));display:grid;place-items:center;color:#fff;font-family:'Baloo 2';font-weight:800;font-size:22px;transform:scale(.6);box-shadow:0 0 0 14px rgba(27,156,156,.12)}
+.rub button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--bd);background:#fff;font-weight:800;cursor:pointer}
+.rub button.on{background:var(--gd);border-color:var(--gd);color:#fff}
+.grid2{display:grid;gap:14px}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.lock{opacity:.55}
+details>summary{cursor:pointer;font-weight:800;color:var(--tqd);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.blob,.fade{animation:none}}
+.nb-sec{break-inside:avoid;margin-bottom:16px}
+.print-only{display:none}
+@media print{
+  body{background:#fff!important;color:#000!important;padding:0}
+  .nav,.wa,.no-print,#confetti{display:none!important}
+  .print-only{display:block}
+  .card{box-shadow:none;border:1px solid #999;border-radius:8px}
+  *{color:#000!important;background:#fff!important}
+  .wrap{max-width:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="confetti"></canvas>
+
+<nav class="nav no-print" id="nav" hidden>
+  <button data-go="inicio" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Inicio</button>
+  <button data-go="mapa" aria-label="Mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
+  <button data-go="hoy" aria-label="Hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hoy</button>
+  <button data-go="cuaderno" aria-label="Mi cuaderno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Mi cuaderno</button>
+</nav>
+
+<script>
+{
+/* ============ CONFIGURACIÓN (Sandra: cambia aquí) ============ */
+const CONFIG = {
+  // Número de WhatsApp con código de país, sin + ni espacios (ej. "51987654321").
+  // Si lo dejas vacío, los botones usan el enlace general de abajo (sin mensaje escrito).
+  waNumero: "",
+  waGeneral: "https://wa.link/85et93",
+  // URL de tu foto (cuadrada). Vacío = círculo con tu inicial.
+  fotoSandra: "",
+  // Enlaces opcionales a las otras herramientas del Kit (vacío = botón a WhatsApp).
+  linkPlanificador: "",
+  linkRutaSese: ""
+};
+
+/* ============ DATOS: tesis de ejemplo y banco ============ */
+const EJ = {
+  titulo:"Teletrabajo y productividad laboral en los colaboradores de una empresa de servicios de Lima, 2025",
+  problema:"¿Cuál es la relación entre el teletrabajo y la productividad laboral en los colaboradores de una empresa de servicios de Lima, 2025?",
+  objetivo:"Determinar la relación entre el teletrabajo y la productividad laboral en los colaboradores de una empresa de servicios de Lima, 2025",
+  hipotesis:"Existe una relación significativa entre el teletrabajo y la productividad laboral en los colaboradores de una empresa de servicios de Lima, 2025",
+  variables:"Variable 1: teletrabajo · Variable 2: productividad laboral",
+  enfoque:"Cuantitativo; tipo básica; nivel correlacional; diseño no experimental, de corte transversal",
+  poblacion:"150 colaboradores; muestra de 108, obtenida con muestreo probabilístico aleatorio simple",
+  instrumento:"Un cuestionario tipo Likert por variable; validez por juicio de 3 expertos con V de Aiken; confiabilidad con alfa de Cronbach",
+  resultado:"Relación positiva y moderada entre ambas variables (Rho de Spearman = 0,58; p < 0,05)",
+  conclusion:"Existe una relación positiva y significativa: cuando el teletrabajo se gestiona mejor, la productividad laboral tiende a ser mayor"
+};
+const MAPA = [
+  ["titulo","Título"],["problema","Problema general"],["objetivo","Objetivo general"],["hipotesis","Hipótesis general (si tienes)"],
+  ["variables","Variables o categorías"],["enfoque","Enfoque, tipo, nivel y diseño"],["poblacion","Población y muestra"],
+  ["instrumento","Instrumento"],["resultado","Resultado principal"],["conclusion","Conclusión principal"]
+];
+const BANCO = [
+  {id:"p1",parte:"Planteamiento",dia:4,q:"¿Por qué eligió este tema?",a:"Lo elegí porque muchas empresas pasaron al teletrabajo sin medir cómo afectaba la productividad. Quise aportar datos para que puedan tomar mejores decisiones sobre el trabajo remoto."},
+  {id:"p2",parte:"Planteamiento",dia:4,q:"¿Cuál es su problema de investigación?",a:"Mi problema es: ¿cuál es la relación entre el teletrabajo y la productividad laboral en los colaboradores de una empresa de servicios de Lima, 2025?"},
+  {id:"p3",parte:"Planteamiento",dia:4,q:"¿Qué aporta su estudio?",a:"Aporta evidencia de una empresa real sobre cómo se relacionan el teletrabajo y la productividad, y deja un instrumento validado que otras empresas pueden usar."},
+  {id:"m1",parte:"Marco teórico",dia:4,q:"¿Qué teoría sustenta su investigación?",a:"Me basé en la teoría de la autodeterminación de Deci y Ryan, que explica que la autonomía aumenta la motivación y el desempeño. El teletrabajo da más autonomía, por eso la tomé como base."},
+  {id:"m2",parte:"Marco teórico",dia:4,q:"¿Qué antecedentes revisó?",a:"Revisé antecedentes nacionales e internacionales de los últimos cinco años; la mayoría encontró una relación positiva entre teletrabajo y productividad, y eso orientó mi hipótesis."},
+  {id:"m3",parte:"Marco teórico",dia:4,q:"¿Cómo definió sus variables?",a:"Definí el teletrabajo como la forma de trabajo a distancia con uso de tecnologías, y la productividad laboral como el logro de resultados con los recursos disponibles. Cada una tiene sus dimensiones e indicadores en mi matriz de operacionalización."},
+  {id:"t1",parte:"Metodología",dia:4,q:"¿Por qué un diseño no experimental?",a:"Porque no manipulé ninguna variable: observé el teletrabajo y la productividad tal como se daban, en un solo momento, para ver si se relacionaban.",re:{q:"¿Y por qué de corte transversal?",a:"Porque recolecté los datos en un solo momento del 2025. No hice un seguimiento en el tiempo, porque mi objetivo era ver la relación, no cómo cambiaba."}},
+  {id:"t2",parte:"Metodología",dia:4,q:"¿Por qué eligió esa muestra?",a:"De una población de 150 colaboradores calculé una muestra de 108 con la fórmula para poblaciones finitas, y la seleccioné con muestreo aleatorio simple, para que todos tuvieran la misma probabilidad de participar.",re:{q:"¿Y por qué aleatorio simple?",a:"Porque tenía la lista completa de los 150 colaboradores, así que podía sortear a los participantes. Así cada uno tenía la misma probabilidad de ser elegido y la muestra representa a esa población."}},
+  {id:"t3",parte:"Metodología",dia:4,q:"¿Cómo validó su instrumento?",a:"La validez la obtuve con el juicio de tres expertos y el coeficiente V de Aiken. La confiabilidad, que es otra cosa, la medí con el alfa de Cronbach en una prueba piloto.",re:{q:"¿Y por qué hizo una prueba piloto?",a:"Porque necesitaba saber si el cuestionario medía de forma consistente antes de aplicarlo a los 108. Lo apliqué a un grupo pequeño con características parecidas, que no formó parte de la muestra, y con esos datos calculé el alfa de Cronbach."}},
+  {id:"r1",parte:"Resultados",dia:5,q:"¿Cuál es su hallazgo principal?",a:"Que existe una relación positiva y significativa entre el teletrabajo y la productividad laboral, con un Rho de Spearman de 0,58 y un p valor menor a 0,05."},
+  {id:"r2",parte:"Resultados",dia:5,q:"¿Por qué usó Rho de Spearman?",a:"Porque la prueba de normalidad de Kolmogorov-Smirnov mostró que mis datos no seguían una distribución normal, así que correspondía una prueba no paramétrica.",re:{q:"¿Y por qué no usó Pearson?",a:"Porque Pearson es una prueba paramétrica y necesita que los datos sigan una distribución normal. La prueba de Kolmogorov-Smirnov, que usé porque mi muestra era mayor a 50, me dio un p valor menor a 0,05: mis datos no eran normales."}},
+  {id:"r3",parte:"Resultados",dia:5,q:"¿Cómo interpreta el 0,58?",a:"Indica una relación positiva de intensidad moderada: cuando una variable aumenta, la otra tiende a aumentar también."},
+  {id:"c1",parte:"Conclusiones",dia:5,q:"¿Respondió todos sus objetivos?",a:"Sí. Cada objetivo específico tiene su conclusión, y la conclusión general responde al objetivo general con las mismas variables."},
+  {id:"c2",parte:"Conclusiones",dia:5,q:"¿Qué recomienda?",a:"Recomiendo a la empresa fortalecer las condiciones del teletrabajo, como la comunicación y las herramientas digitales, porque son las dimensiones que más se relacionaron con la productividad."},
+  {id:"c3",parte:"Conclusiones",dia:5,q:"¿Qué limitaciones tuvo?",a:"Trabajé con una sola empresa y en un solo momento, por eso los resultados se aplican a ese contexto. Sería valioso replicarlo en otras empresas."}
+];
+const INESPERADAS = [
+  {q:"¿Entonces su estudio demuestra que el teletrabajo causa mayor productividad?",a:"Si entendí bien, usted me pregunta si hay causalidad. Mi estudio es correlacional, así que muestra que las variables se relacionan, pero no que una cause la otra. Para afirmar causalidad haría falta un diseño experimental, y esa sería una buena línea para futuras investigaciones."},
+  {q:"¿Sus resultados se pueden aplicar a todas las empresas de Lima?",a:"Si entendí bien, usted me pregunta hasta dónde llegan mis resultados. Mi muestra representa a los 150 colaboradores de esa empresa, porque usé muestreo aleatorio simple, pero no a todas las empresas de Lima. Para eso habría que estudiar varias empresas, y sería una buena línea para futuras investigaciones."},
+  {q:"¿Qué habría pasado si su p valor salía mayor a 0,05?",a:"Si entendí bien, usted me pregunta qué concluiría en ese caso. No habría evidencia suficiente para afirmar que las variables se relacionan, así que no rechazaría la hipótesis nula. Igual sería un resultado válido, porque también aporta información a la empresa."},
+  {q:"Si hiciera su investigación de nuevo, ¿qué cambiaría?",a:"Si entendí bien, usted me pregunta qué mejoraría. Ampliaría el estudio a más empresas de servicios y sumaría entrevistas, para entender por qué algunas dimensiones del teletrabajo se relacionan más con la productividad. Eso le daría más profundidad a los resultados."},
+  {q:"¿Midió usted el tiempo que cada colaborador pasaba en teletrabajo?",a:"Si entendí bien, usted me pregunta por las horas de teletrabajo. Esa parte no la abordé, porque mi investigación se centró en cómo los colaboradores perciben las condiciones del teletrabajo, como la comunicación y las herramientas digitales, pero sería una buena línea para futuras investigaciones."},
+  {q:"¿Por qué no trabajó con un enfoque cualitativo?",a:"Si entendí bien, usted me pregunta por qué elegí lo cuantitativo. Mi problema buscaba la relación entre dos variables y eso se mide con datos numéricos y una prueba estadística. Un enfoque cualitativo serviría para comprender las experiencias de los colaboradores, que sería otro objetivo."}
+];
+
+/* ============ LOS 7 DÍAS ============ */
+const PASO = {men:["Mentalidad","p-men"],ent:["Entrenamiento","p-ent"],eq:["Equipo","p-eq"]};
+const DIAS = [
+ {n:1,t:"Tu mentalidad ganadora",paso:"men",ins:"Mente de corredora",min:20,
+  frase:"No se trata de ser perfecta, se trata de no soltar.",
+  clase:`<p>¿Te ha pasado que te compras unas zapatillas rojas… y de pronto las ves en todas partes? En la calle, en el micro, en la universidad. No es que antes no existieran: es que ahora <b>tu cabeza las busca</b>.</p>
+  <p>¿Ves? <b>En lo que te enfocas, se expande.</b> Con tu sustentación pasa igual. Si te enfocas en «me voy a quedar en blanco», tu cabeza empieza a buscar pruebas de eso. Pero si te enfocas en todo lo que ya lograste, tu cabeza busca calma.</p>
+  <p>Y aquí está la cadena que lo explica todo:</p>
+  <div class="flex flex-wrap items-center gap-2 my-3 font-extrabold"><span class="pill p-men">Lo que piensas</span>→<span class="pill p-ent">Lo que sientes</span>→<span class="pill p-eq">Lo que haces</span></div>
+  <p>Si cambias el primer eslabón, cambia todo lo demás. Hoy vamos a trabajar justo ahí.</p>`,
+  aja:"Nadie conoce tu tesis mejor que tú. El jurado la leyó unos días; tú viviste con ella meses.",
+  comp:["Tengo mi hoja ganadora","Cambié mi pensamiento principal","Lo leí en voz alta"],
+  extra:"Grábate un audio de 30 segundos diciendo por qué te ganaste esta sustentación, y escúchalo antes de entrar.",
+  msg:"¡Día 1 cumplido! Ya diste el paso más difícil: empezar ✨",
+  manana:"Mañana vas a ver tu tesis como una película: con inicio, conflicto y final. Y vas a poder contarla en 3 frases.",
+  prod:{tool:["Elimina los nervios en tu sustentación","Diario de una sustentación exitosa"],serv:"Sesión personalizada",wa:"Hola, vengo del Reto 7 días y quiero una sesión personalizada"}},
+ {n:2,t:"Entiende tu tesis como una historia",paso:"ent",ins:"Hilo conductor",min:30,
+  frase:"Lo que entiendes, no se te olvida.",
+  clase:`<p>Si alguien te cuenta solo escenas sueltas de una película, una persecución por aquí, un abrazo por allá, te quedas sin entender nada. Te falta el hilo que las une.</p>
+  <p>Tu tesis es igual: <b>es una historia con hilo conductor</b>.</p>
+  <ul class="grid gap-2 my-3">
+   <li class="flex gap-3"><span class="num">1</span><span><b>El problema</b> es el conflicto de la historia.</span></li>
+   <li class="flex gap-3"><span class="num">2</span><span><b>El objetivo</b> es lo que buscas.</span></li>
+   <li class="flex gap-3"><span class="num">3</span><span><b>La metodología</b> es el camino que recorres.</span></li>
+   <li class="flex gap-3"><span class="num">4</span><span><b>Los resultados</b> son lo que encontraste.</span></li>
+   <li class="flex gap-3"><span class="num">5</span><span><b>Las conclusiones</b> son el final que responde al inicio.</span></li>
+  </ul>
+  <p>Ahora, imagina que le preguntas a tu amiga por Juan… y ella te responde sobre Pedro. No tiene sentido, ¿no? Eso pasa cuando tu problema pregunta por el «estrés laboral» y tu objetivo habla de la «ansiedad en el trabajo». Preguntas por uno y respondes por otro. ¿Ves? Por eso te observan. <b>Usa siempre las mismas palabras.</b></p>`,
+  aja:"Cuando entiendes tu tesis como una historia, ya no la memorizas: la cuentas.",
+  comp:["Mi mapa está completo","Mis palabras coinciden","Digo mi tesis en 3 frases sin leer"],
+  extra:"Explícale tu tesis en 1 minuto a alguien que no sabe del tema. Si lo entiende, el jurado también.",
+  msg:"¡Día 2 cumplido! Ahora tu tesis tiene un hilo, y tú lo tienes en la mano ✨",
+  manana:"Mañana preparas lo que más recuerda el jurado: cómo empiezas y cómo terminas.",
+  prod:{tool:["Cómo estudiar y entender tu tesis para tu sustentación","Las mejores técnicas para recordar tu tesis"],serv:"Sesión personalizada",wa:"Hola, vengo del Reto 7 días y quiero una sesión personalizada para entender mi tesis"}},
+ {n:3,t:"Qué decir: tu inicio, tu orden y tu cierre",paso:"ent",ins:"Primera impresión",min:30,
+  frase:"Lo que dices al inicio y al final es lo que el jurado se lleva.",
+  clase:`<p>Piensa en la última vez que conociste a alguien. ¿Qué es lo que más recuerdas? Seguro <b>cómo te saludó y cómo se despidió</b>. Lo del medio se va borrando.</p>
+  <p>Con el jurado pasa igual. Tu inicio dice «sé de qué hablo» y tu cierre dice «esto es lo que aporté». Y en medio, un orden claro hace que te sigan sin perderse.</p>
+  <p>¿Ves? No necesitas un discurso perfecto: necesitas <b>un buen inicio, un orden claro y un cierre que se quede</b>.</p>`,
+  aja:"Tu inicio y tu cierre son las dos partes que puedes tener 100 % listas antes de entrar.",
+  comp:["Tengo mi inicio y mi cierre","Sé cuánto tiempo le doy a cada parte","Los dije sin leer"],
+  extra:"Grábate diciendo tu inicio y escúchate: ¿suenas segura? Repite hasta que sí.",
+  msg:"¡Día 3 cumplido! Ya sabes cómo abrir y cómo cerrar. Eso se nota ✨",
+  manana:"Mañana dejas de ir de copiloto: practicas en voz alta tus primeras 9 preguntas del jurado.",
+  prod:{tool:["Qué decir en tu sustentación"],serv:"Guion personalizado",wa:"Hola, vengo del Reto 7 días y quiero mi guion personalizado"}},
+ {n:4,t:"Preguntas del jurado I: planteamiento, marco teórico y metodología",paso:"ent",ins:"Al volante",min:35,
+  frase:"Leer es ir de copiloto. Hoy tú manejas.",
+  clase:`<p>Puedes ir de copiloto 10 veces al mismo lugar… y el día que te toca manejar, no sabes por dónde ir. ¿Te ha pasado?</p>
+  <p>Con tu tesis es igual. <b>Leerla es ir de copiloto. Responder en voz alta es manejar.</b> Y el día de tu sustentación, tú vas al volante.</p>
+  <p>Para responder, usa esta fórmula:</p>
+  <div class="flex flex-wrap items-center gap-2 my-3 font-extrabold"><span class="pill p-eq">Respuesta directa</span>+<span class="pill p-ent">Por qué</span>+<span class="pill p-men">Un dato de tu tesis</span></div>
+  <div class="ej"><span class="tag-ej">Tesis de ejemplo</span><br>«¿Por qué un diseño no experimental?» → «<b>Porque no manipulé ninguna variable</b>: observé el teletrabajo y la productividad tal como se daban, <b>en un solo momento</b>, para ver si se relacionaban.»</div>`,
+  aja:"No se trata de saberte las respuestas de memoria: se trata de haberlas dicho tantas veces que te salen.",
+  comp:["Practiqué las 9 en voz alta","Al menos 6 están en verde"],
+  extra:"Pídele a alguien que te las haga en desorden.",
+  msg:"¡Día 4 cumplido! Hoy manejaste tú. Así se entrena ✨",
+  manana:"Mañana sumas resultados y conclusiones… y aprendes qué hacer con la pregunta que no esperabas.",
+  prod:{tool:["100 preguntas populares en la sustentación y cómo responderlas","CLARA","Cómo evitar quedarte en blanco en tu sustentación"],serv:"Balotario personalizado (preguntas y respuestas sobre tu propia tesis)",wa:"Hola, vengo del Reto 7 días y quiero mi balotario personalizado"}},
+ {n:5,t:"Preguntas del jurado II: resultados, conclusiones y la pregunta inesperada",paso:"ent",ins:"Sin quedarme en blanco",min:35,
+  frase:"Una pregunta inesperada no es una trampa: es una invitación a mostrar cómo piensas.",
+  clase:`<p>Cuando vas manejando con el GPS y te pasas una salida, ¿qué hace? No entra en pánico ni se apaga. <b>Recalcula.</b> Y te lleva por otro camino.</p>
+  <p>Ante una pregunta inesperada, tú también recalculas. Y sí, el jurado puede preguntarte algo que no esperabas. No para hacerte fallar, sino <b>para ver cómo piensas</b>.</p>
+  <p>¿Ves? No necesitas saberlo todo. Necesitas saber qué hacer cuando no lo sabes.</p>`,
+  aja:"Responder desde lo que hiciste siempre es terreno firme.",
+  comp:["Practiqué las 15 del banco","Sé qué hacer si no sé algo","Respondí una repregunta"],
+  extra:"Responde 3 preguntas seguidas sin pausar el temporizador.",
+  msg:"¡Día 5 cumplido! Ya no eres copiloto de tu tesis ✨",
+  manana:"Mañana preparas tus diapositivas, tu voz y haces tu ensayo general.",
+  prod:{tool:["100 preguntas populares en la sustentación y cómo responderlas","CLARA","Cómo evitar quedarte en blanco en tu sustentación"],serv:"Balotario personalizado (preguntas y respuestas sobre tu propia tesis)",wa:"Hola, vengo del Reto 7 días y quiero mi balotario personalizado"}},
+ {n:6,t:"Tus diapositivas, tu voz y tu ensayo general",paso:"ent",ins:"Ensayo general",min:40,
+  frase:"Lo que ensayas hoy, el día de tu sustentación te sale natural.",
+  clase:`<p>Ningún corredor estrena zapatillas el día de la carrera. Las prueba antes, corre con ellas, se acostumbra. Así, el día de la maratón, solo piensa en correr.</p>
+  <p>Tu exposición tampoco se estrena frente al jurado. <b>Hoy haces tu ensayo general</b>: de pie, con tu tiempo exacto y grabándote.</p>
+  <p>Y una clave para tus diapositivas: <b>si lo dice la pantalla, tú lo explicas</b>. La lámina es tu apoyo, no tu guion.</p>`,
+  aja:"Grabarte es el espejo más honesto: ves lo que el jurado va a ver.",
+  comp:["Diapositivas revisadas","Ensayo general hecho y grabado","Sé qué mejorar"],
+  extra:"Haz el ensayo frente a alguien que te haga 3 preguntas al final.",
+  msg:"¡Día 6 cumplido! Ya ensayaste como se ensaya una carrera de verdad ✨",
+  manana:"Mañana es tu simulacro final y armas tu plan para las últimas 72 horas.",
+  prod:{tool:["Las mejores técnicas de oratoria","10 estrategias de oratoria"],serv:"Diapositivas personalizadas · Sesión con simulacro",wa:"Hola, vengo del Reto 7 días y quiero mis diapositivas personalizadas o una sesión con simulacro"}},
+ {n:7,t:"Simulacro final y tu plan de 72 horas",paso:"eq",ins:"Lista para la meta",min:40,
+  frase:"Llegaste hasta aquí paso a paso. Hoy cruzas tu última estación.",
+  clase:`<p>¿Sabías que los maratonistas, la última semana antes de la carrera, <b>entrenan menos</b>? No es flojera: es estrategia. Quieren llegar frescos.</p>
+  <p>Hoy es tu último entrenamiento fuerte: haces tu simulacro completo. Y después, <b>cuidarte también es prepararte</b>: tu ropa, tus materiales, tu descanso y tu cabeza.</p>
+  <p>¿Ves? Este es el paso del equipo: todo lo que te rodea también juega a tu favor.</p>`,
+  aja:"El día de tu sustentación no vas a improvisar: vas a repetir lo que ya hiciste.",
+  comp:["Simulacro hecho","Equipo listo","Plan de 72 horas listo","Carta escrita"],
+  extra:"Practica la respiración 4 y 6 y úsala antes de cada práctica desde hoy.",
+  msg:"Llegaste a la meta del reto. Ahora, a cuidarte para tu carrera ✨",
+  manana:"",
+  prod:{tool:["Planificador para una sustentación exitosa","Ruta SESE"],serv:"Preparación integral",wa:"Hola, terminé el Reto 7 días y quiero prepararme contigo"}}
+];
+
+/* ============ ESTADO (se guarda en el navegador) ============ */
+const KEY="reto7dias_v1";
+let S;
+const blank=()=>({nombre:"",inicio:null,dias:{},q:{},f:{},fin:null});
+try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const D=n=>(S.dias[n]=S.dias[n]||{done:false,fecha:null,mood:null,checks:[],extra:false,adelantar:false});
+const hoyStr=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F=id=>S.f[id]||"";
+
+function estado(n){
+  if(!S.inicio) return "lock";
+  if(D(n).done) return "done";
+  if(n===1) return "open";
+  const prev=D(n-1);
+  if(!prev.done) return "lock";
+  if(prev.fecha<hoyStr()||D(n).adelantar) return "open";
+  return "manana";
+}
+const hoyN=()=>{for(let i=1;i<=7;i++){if(estado(i)!=="done")return i}return 7};
+const hechos=()=>DIAS.filter(d=>D(d.n).done).length;
+
+/* ============ WHATSAPP ============ */
+const waUrl=msg=>CONFIG.waNumero?`https://wa.me/${CONFIG.waNumero}?text=${encodeURIComponent(msg)}`:CONFIG.waGeneral;
+const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3c.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>';
+const waFooter=()=>`<div class="wrap no-print text-center" style="padding-top:44px;padding-bottom:28px"><p class="muted text-sm font-bold" style="margin-bottom:12px">¿Tienes alguna duda?</p><a class="wa" href="${waUrl("Hola Sandra, estoy haciendo el Reto 7 días y tengo una consulta")}" target="_blank" rel="noopener">${WA_SVG}<span>Escríbeme por WhatsApp</span></a></div>`;
+
+/* ============ PIEZAS VISUALES ============ */
+const avatar=(s=64)=>CONFIG.fotoSandra?`<img src="${esc(CONFIG.fotoSandra)}" alt="Sandra" style="width:${s}px;height:${s}px" class="rounded-full object-cover border-4 border-white shadow">`
+ :`<div style="width:${s}px;height:${s}px;font-size:${s*.45}px;background:linear-gradient(135deg,var(--tq),var(--tqd))" class="rounded-full grid place-items-center text-white baloo font-extrabold border-4 border-white shadow flex-none">S</div>`;
+const ICON={
+ 1:'<path d="M32 18c-7 0-12 5-12 11 0 4 2 7 5 9v5h14v-5c3-2 5-5 5-9 0-6-5-11-12-11z" fill="#fff"/><path d="M27 47h10M29 51h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ 2:'<path d="M16 40c6-14 12 6 18-8s12 4 14-6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="40" r="4" fill="#fff"/><circle cx="48" cy="26" r="4" fill="#fff"/>',
+ 3:'<path d="M17 20h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H30l-9 7v-7h-4a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="#fff"/><path d="M22 29h20M22 34h12" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>',
+ 4:'<circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="32" r="4" fill="#fff"/><path d="M17 32h11M36 32h11M32 36v11" stroke="#fff" stroke-width="4"/>',
+ 5:'<path d="M32 15c-7 0-12 5-12 12 0 9 12 22 12 22s12-13 12-22c0-7-5-12-12-12z" fill="#fff"/><circle cx="32" cy="27" r="5" fill="#F5A623"/>',
+ 6:'<rect x="26" y="14" width="12" height="22" rx="6" fill="#fff"/><path d="M20 30a12 12 0 0 0 24 0M32 42v7M25 49h14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>',
+ 7:'<path d="M22 50V15" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M22 16h22l-5 7 5 7H22z" fill="#fff"/>'
+};
+const badge=(n,sz=88,on=true)=>{const c=n===1?"#127373":n===7?"#1B9C9C":"#F5A623";return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="${on?c:"#d9d4c7"}"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 3"/>${ICON[n]}</svg>`};
+const FACES=[["Muy mal",-7,"#8b97a5"],["Mal",-3,"#9fb0c0"],["Regular",0,"#F5A623"],["Bien",4,"#1B9C9C"],["Genial",8,"#127373"]];
+const face=(i)=>{const [l,m,c]=FACES[i];return `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="${c}"/><circle cx="14" cy="16" r="2.4" fill="#fff"/><circle cx="26" cy="16" r="2.4" fill="#fff"/><path d="M12 ${26-m/3} Q20 ${26+m} 28 ${26-m/3}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`};
+
+/* ============ CAMPOS ============ */
+function campo(id,label,ph,ej,rows=3){
+  return `<label class="f" for="f_${id}">${label}</label>
+  <textarea id="f_${id}" data-f="${id}" rows="${rows}" placeholder="${esc(ph||"")}">${esc(F(id))}</textarea>
+  ${ej?`<details class="mt-1"><summary class="text-sm">Ver ejemplo →</summary><div class="ej"><span class="tag-ej">Tesis de ejemplo</span><br>${ej}</div></details>`:""}`;
+}
+function pasos(list){return `<ol class="grid gap-3 my-3">${list.map((p,i)=>`<li class="flex gap-3"><span class="num">${String.fromCharCode(97+i)}</span><span class="pt-1">${p}</span></li>`).join("")}</ol>`}
+
+/* ============ TEMPORIZADOR ============ */
+const timers={};
+function timerHTML(id,seg,label){const t=timers[id];const v=t?t.v:seg;return `<div class="flex items-center gap-3 flex-wrap"><span class="timer" id="tm_${id}">${fmt(v)}</span><button class="btn btn-sm btn-tq" data-timer="${id}" data-seg="${seg}">${t&&t.run?"Pausar":(label||"Empezar")}</button><button class="btn btn-sm btn-ol" data-treset="${id}" data-seg="${seg}">Reiniciar</button></div>`}
+const fmt=s=>{const a=Math.abs(s);return `${s<0?"+":""}${Math.floor(a/60)}:${String(a%60).padStart(2,"0")}`};
+function toggleTimer(id,seg,btn){
+  let t=timers[id];
+  if(!t){t=timers[id]={v:seg,run:false,up:seg===0}}
+  if(t.run){clearInterval(t.h);t.run=false;btn.textContent="Seguir";return}
+  t.run=true;btn.textContent="Pausar";
+  t.h=setInterval(()=>{t.v+=t.up?1:-1;const el=document.getElementById("tm_"+id);if(el){el.textContent=fmt(t.v);if(!t.up&&t.v<=0)el.style.color="#8a5a00"}
+    if(!t.up&&t.v===0){const b=document.querySelector(`[data-timer="${id}"]`);}
+  },1000);
+  const q=document.querySelector(`[data-modelo="${id}"]`);if(q)q.disabled=false;
+  if(id.startsWith("q_")){const k=id.slice(2);S.q[k]=S.q[k]||{};S.q[k].pr=true;save()}
+}
+function resetTimer(id,seg){const t=timers[id];if(t){clearInterval(t.h)}timers[id]={v:seg,run:false,up:seg===0};const el=document.getElementById("tm_"+id);if(el){el.textContent=fmt(seg);el.style.color=""}const b=document.querySelector(`[data-timer="${id}"]`);if(b)b.textContent="Empezar"}
+
+/* ============ TARJETA DE PREGUNTA ============ */
+function qCard(item,{n,inesp=false,key}={}){
+  const k=key||item.id;const st=S.q[k]||{};
+  const L=st.luz||"n";
+  return `<div class="card fade" style="padding:16px">
+   <div class="flex items-start gap-3"><span class="num">${n??"?"}</span><div class="flex-1">
+     ${item.parte?`<div class="text-xs font-extrabold muted">${item.parte}</div>`:`<div class="text-xs font-extrabold" style="color:#8a5a00">Pregunta inesperada</div>`}
+     <p class="font-extrabold text-[17px] leading-snug">«${esc(item.q)}»</p></div></div>
+   <div class="mt-3">${timerHTML("q_"+k,60,"Responder en voz alta (1 min)")}</div>
+   <details class="mt-2"><summary class="text-sm">Anotar mi respuesta, en mis palabras</summary><textarea data-qn="${k}" rows="3" class="mt-2" placeholder="Escribe aquí tu respuesta para tu tesis">${esc(st.nota||"")}</textarea></details>
+   <div class="mt-3 flex flex-wrap gap-2 items-center">
+     <button class="btn btn-sm btn-ol" data-modelo="q_${k}" ${st.pr?"":"disabled"} data-show="${k}">Ver respuesta modelo</button>
+     ${st.pr?"":`<span class="text-xs muted">Primero practica en voz alta ✨</span>`}
+   </div>
+   <div id="am_${k}" class="ej mt-2" hidden><span class="tag-ej">Tesis de ejemplo</span><br>«${esc(item.a)}»</div>
+   ${inesp?"":`<div class="sem flex flex-wrap gap-2 mt-3" role="group" aria-label="Semáforo">
+     <button class="g ${L==="g"?"on":""}" data-luz="g" data-k="${k}"><i class="dot" style="background:#3aa66b"></i>Verde: sin leer</button>
+     <button class="y ${L==="y"?"on":""}" data-luz="y" data-k="${k}"><i class="dot" style="background:var(--gd)"></i>Amarillo: con dudas</button>
+     <button class="n ${L==="n"?"on":""}" data-luz="n" data-k="${k}"><i class="dot" style="background:#8b97a5"></i>Gris: aún no</button></div>`}
+  </div>`;
+}
+const banco=d=>BANCO.filter(b=>b.dia<=d);
+const verdes=list=>list.filter(b=>(S.q[b.id]||{}).luz==="g").length;
+function semResumen(list){const g=verdes(list),y=list.filter(b=>(S.q[b.id]||{}).luz==="y").length;return `<div class="flex flex-wrap gap-3 text-sm font-extrabold"><span><i class="dot" style="background:#3aa66b"></i> ${g} en verde</span><span><i class="dot" style="background:var(--gd)"></i> ${y} en amarillo</span><span><i class="dot" style="background:#8b97a5"></i> ${list.length-g-y} en gris</span></div>`}
+function bancoPractica(list,titulo,abierto){
+  return `<details class="card" ${abierto?"open":""}><summary class="flex items-center justify-between gap-3"><span class="baloo text-xl">${titulo}</span><span class="pill p-eq">${list.length} preguntas</span></summary>
+  <p class="muted mt-2 text-sm">Una por una, en voz alta y con el temporizador. Empieza por las amarillas y grises.</p><div class="my-3">${semResumen(list)}</div>
+  <div class="grid gap-3">${list.map((b,i)=>qCard(b,{n:i+1})).join("")}</div></details>`;
+}
+
+/* ============ MISIONES (bloque 3) ============ */
+const MISION={
+ 1:()=>`${pasos(["Escribe en una línea lo que más te preocupa de tu sustentación.","Escribe el pensamiento que hay detrás y cámbialo por uno que te sirva.","Sube tu escalera: escribe 5 cosas que lograste para llegar hasta aquí.","Completa: «Mi tesis trata de...».","Léelo todo en voz alta. Eso es tu hoja ganadora."])}
+  <div class="card">
+   ${campo("d1_preoc","a · Lo que más me preocupa","Por ejemplo: quedarme en blanco…","Quedarme en blanco cuando me pregunten por la estadística.",2)}
+   ${campo("d1_pens","b · El pensamiento que hay detrás","Por ejemplo: tengo que saberlo todo","Tengo que saberlo todo.",2)}
+   ${campo("d1_nuevo","b · Mi nuevo pensamiento, el que me sirve","Por ejemplo: el jurado busca que sepa lo que hice y por qué","El jurado busca que sepa lo que hice y por qué.",2)}
+   <label class="f">c · Mi escalera: 5 cosas que logré</label>
+   <div class="grid gap-2">${[1,2,3,4,5].map(i=>`<div class="flex items-center gap-2" style="padding-left:${(i-1)*10}px"><span class="num" style="width:26px;height:26px;font-size:13px">${i}</span><input type="text" data-f="d1_log${i}" value="${esc(F("d1_log"+i))}" placeholder="Escalón ${i}"></div>`).join("")}</div>
+   <details class="mt-1"><summary class="text-sm">Ver ejemplo →</summary><div class="ej"><span class="tag-ej">Tesis de ejemplo</span><br>Elegí mi tema y lo sostuve · Apliqué mi cuestionario a 108 colaboradores · Procesé mis datos y entendí mis tablas · Levanté las observaciones de mi asesor · Tengo mi visto bueno para sustentar</div></details>
+   ${campo("d1_trata","d · Mi tesis trata de...","Mi tesis trata de…","Mi tesis trata de la relación entre el teletrabajo y la productividad laboral en los colaboradores de una empresa de servicios de Lima.",2)}
+  </div>
+  <div class="card mt-4" style="background:linear-gradient(135deg,#fff,#FFF8E7)"><div class="flex items-center justify-between gap-2 flex-wrap"><h3 class="text-xl">e · Mi hoja ganadora</h3><button class="btn btn-sm btn-gd" data-act="hoja">Armar mi hoja</button></div><div id="hoja" class="mt-2">${hojaHTML()}</div></div>`,
+ 2:()=>`${pasos(["Llena tu mapa del hilo conductor.","Revisa la coherencia: ¿el problema, el objetivo y la conclusión usan las mismas palabras?","Escribe tu tesis en 3 frases.","Dila en voz alta 3 veces, sin leer."])}
+  <div class="card"><h3 class="text-xl">a · Mi mapa del hilo conductor</h3>
+   ${MAPA.map(([k,l])=>campo("map_"+k,l,"",esc(EJ[k]),2)).join("")}</div>
+  <div class="card mt-4"><h3 class="text-xl">b · Revisa tu coherencia</h3>
+   <p class="muted text-sm mt-1">Escribe tus términos clave tal como aparecen en tu título. La app los busca en tu problema, tu objetivo y tu conclusión.</p>
+   <div class="grid sm:grid-cols-2 gap-3 mt-3"><input type="text" data-f="coh_1" value="${esc(F("coh_1"))}" placeholder="Variable o categoría 1"><input type="text" data-f="coh_2" value="${esc(F("coh_2"))}" placeholder="Variable o categoría 2 (si tienes)"></div>
+   <div class="flex flex-wrap gap-2 mt-3"><button class="btn btn-sm btn-tq" data-act="coh">Revisar mi coherencia</button><button class="btn btn-sm btn-ol" data-act="cohej">Probar con la tesis de ejemplo</button></div>
+   <div id="cohres" class="mt-3"></div></div>
+  <div class="card mt-4"><h3 class="text-xl">c · Mi tesis en 3 frases</h3>
+   ${campo("d2_f1","1 · Qué problema vi","","Vi que muchas empresas de servicios de Lima pasaron al teletrabajo y no sabían si eso afectaba la productividad de su gente.",2)}
+   ${campo("d2_f2","2 · Qué hice para estudiarlo","","Por eso estudié la relación entre el teletrabajo y la productividad laboral, aplicando un cuestionario a 108 colaboradores.",2)}
+   ${campo("d2_f3","3 · Qué encontré","","Y encontré que existe una relación positiva y significativa entre ambas.",2)}</div>
+  <div class="card mt-4"><h3 class="text-xl">d · Dila en voz alta, sin leer</h3><p class="muted text-sm">Toca un círculo cada vez que la digas completa.</p>
+   <div class="flex gap-3 mt-3">${[1,2,3].map(i=>`<button class="rub" data-voz="d2" data-i="${i}" aria-label="Vez ${i}"><span class="btn ${(S.f.d2_voz||0)>=i?"btn-gd":"btn-ol"}" style="width:56px;height:56px;padding:0">${i}</span></button>`).join("")}</div></div>`,
+ 3:()=>{const tot=+(F("d3_min")||20);const P=[["Título",5],["Realidad problemática",10],["Problema y objetivos",10],["Marco teórico breve",10],["Metodología",20],["Resultados",20],["Discusión",10],["Conclusiones y recomendaciones",15]];
+  return `${pasos(["Escribe tu inicio en 3 frases.","Ordena tu exposición y reparte tu tiempo.","Escribe tu cierre en 3 frases.","Di tu inicio y tu cierre en voz alta con el temporizador."])}
+  <div class="card"><h3 class="text-xl">a · Mi inicio</h3>
+   ${campo("d3_i1","1 · Saludo y título","",esc("Buenos días, señores miembros del jurado. Mi tesis se titula «Teletrabajo y productividad laboral en los colaboradores de una empresa de servicios de Lima, 2025»."),2)}
+   ${campo("d3_i2","2 · Por qué elegí el tema","","Elegí este tema porque vi que muchas empresas adoptaron el teletrabajo sin saber cómo influía en el desempeño de sus equipos.",2)}
+   ${campo("d3_i3","3 · Qué voy a presentar","","Hoy les voy a presentar el problema, la metodología, los resultados y las conclusiones de mi investigación.",2)}</div>
+  <div class="card mt-4"><h3 class="text-xl">b · Mi orden y mi tiempo</h3>
+   <div class="flex items-center gap-3 mt-2 flex-wrap"><label for="mins" class="font-extrabold">¿Cuántos minutos te dan?</label><input id="mins" type="number" min="5" max="60" data-f="d3_min" value="${tot}" style="width:96px"><span class="muted text-sm">Pregunta en tu universidad si no lo sabes.</span></div>
+   <div class="grid gap-2 mt-4" id="reparto">${repartoHTML(tot,P)}</div></div>
+  <div class="card mt-4"><h3 class="text-xl">c · Mi cierre</h3>
+   ${campo("d3_c1","1 · Mi conclusión principal","","En conclusión, encontré que existe una relación positiva y significativa entre el teletrabajo y la productividad laboral.",2)}
+   ${campo("d3_c2","2 · Qué aporta mi estudio","","Este estudio aporta evidencia para que las empresas gestionen mejor el trabajo remoto.",2)}
+   ${campo("d3_c3","3 · El agradecimiento","","Muchas gracias, quedo atenta a sus preguntas.",2)}</div>
+  <div class="card mt-4"><h3 class="text-xl">d · Dilos en voz alta</h3><p class="muted text-sm mb-3">Tu inicio y tu cierre juntos deberían durar menos de 1 minuto y medio.</p>${timerHTML("d3",0,"Empezar cronómetro")}</div>`},
+ 4:()=>`${pasos(["Practica en voz alta 9 preguntas: 3 de planteamiento, 3 de marco teórico y 3 de metodología, con 1 minuto por respuesta.","Después de cada una, marca tu semáforo.","Vuelve a practicar las amarillas y grises."])}
+  <div class="ej mb-4"><b>Recuerda:</b> la respuesta modelo se abre después de practicar, no antes. Así entrenas tu cabeza, no tus ojos.</div>
+  ${bancoPractica(banco(4),"Tus 9 preguntas de hoy",true)}`,
+ 5:()=>{const ines=pickInesp(5,3);const re=BANCO.filter(b=>b.re);const r=re[(new Date().getDate())%re.length];
+  return `${pasos(["Practica en voz alta todo tu banco del día 4.","Suma 6 preguntas nuevas: resultados y conclusiones.","Aprende la técnica para la pregunta inesperada.","Practica la repregunta.","Practica 3 preguntas inesperadas al azar."])}
+  ${bancoPractica(banco(4),"a · Tu banco del día 4",false)}
+  <div class="mt-4">${bancoPractica(BANCO.filter(b=>b.dia===5),"b · Tus 6 preguntas nuevas",true)}</div>
+  <div class="card mt-4"><h3 class="text-xl">c · La técnica del GPS</h3>
+   <ol class="grid gap-3 mt-3">
+    <li class="flex gap-3"><span class="num">1</span><span><b>Haz una pausa.</b> Respira. Una pausa se ve segura, no insegura.</span></li>
+    <li class="flex gap-3"><span class="num">2</span><span><b>Repítela con tus palabras:</b> «Si entendí bien, usted me pregunta por...»</span></li>
+    <li class="flex gap-3"><span class="num">3</span><span><b>Responde desde lo que hiciste.</b> Tu tesis es tu terreno firme.</span></li></ol>
+   <div class="aja mt-4"><b>¿Y si no lo investigaste?</b><br>«Esa parte no la abordé, porque mi investigación se centró en..., pero sería una buena línea para futuras investigaciones.»</div></div>
+  <div class="card mt-4"><h3 class="text-xl">d · La repregunta</h3><p class="muted text-sm mt-1">Responde la pregunta. Luego aparece «¿Y por qué?»: responde sin repetir lo mismo, agregando un dato.</p>
+   <p class="font-extrabold text-[17px] mt-3">«${esc(r.q)}»</p>
+   <div class="mt-2">${timerHTML("re1",60,"Responder (1 min)")}</div>
+   <button class="btn btn-sm btn-gd mt-3" data-act="repre">Ya respondí</button>
+   <div id="repre" hidden class="mt-3"><p class="baloo text-2xl" style="color:var(--tqd)">«${esc(r.re.q)}»</p>
+    <div class="mt-2">${timerHTML("re2",60,"Responder (1 min)")}</div>
+    <details class="mt-2"><summary class="text-sm">Ver respuesta modelo</summary><div class="ej"><span class="tag-ej">Tesis de ejemplo</span><br>«${esc(r.re.a)}»</div></details></div></div>
+  <div class="card mt-4"><div class="flex justify-between items-center gap-2 flex-wrap"><h3 class="text-xl">e · 3 preguntas inesperadas</h3><button class="btn btn-sm btn-ol" data-act="nuevas5">Elegir otras</button></div>
+   <div class="grid gap-3 mt-3">${ines.map((b,i)=>qCard(b,{n:i+1,inesp:true,key:"i"+INESPERADAS.indexOf(b)})).join("")}</div></div>`},
+ 6:()=>`${pasos(["Practica en voz alta todo tu banco.","Revisa tus diapositivas con el checklist.","Repasa 5 claves de oratoria.","Haz tu ensayo general: de pie, con el tiempo exacto, grabándote.","Mira la grabación y califícate."])}
+  ${bancoPractica(BANCO,"a · Tu banco completo",false)}
+  <div class="card mt-4"><h3 class="text-xl">b · Checklist de diapositivas</h3><div class="mt-3">${lista("d6s",["Una idea por lámina","Poco texto","Letra grande","Gráficos que se leen","Los mismos términos de mi tesis","Sin errores de ortografía"])}</div></div>
+  <div class="card mt-4"><h3 class="text-xl">c · 5 claves de oratoria</h3>
+   <ol class="grid gap-3 mt-3">${[["Mira al jurado","a los ojos, repartiendo tu mirada entre todos."],["Haz pausas","después de cada idea importante: dejan que se quede."],["Habla con voz firme","y sin correr. Más lento de lo que crees."],["Usa las manos con calma","acompañan lo que dices, no lo distraen."],["No leas la pantalla","si lo dice la pantalla, tú lo explicas."]].map((k,i)=>`<li class="flex gap-3"><span class="num">${i+1}</span><span><b>${k[0]}</b>: ${k[1]}</span></li>`).join("")}</ol></div>
+  <div class="card mt-4"><h3 class="text-xl">d · Tu ensayo general</h3><p class="muted text-sm mb-3">De pie, con el tiempo exacto que te dan y grabándote con tu celular.</p>${timerHTML("d6",0,"Empezar cronómetro")}</div>
+  <div class="card mt-4"><h3 class="text-xl">e · Califícate</h3><p class="muted text-sm">Mira tu grabación y date de 1 a 5 en cada punto.</p>${rubrica("r6")}
+   ${campo("d6_mejorar","Lo que voy a mejorar","Por ejemplo: hablar más lento en resultados","Hablar más lento en resultados y mirar más al jurado en la metodología.",2)}</div>`,
+ 7:()=>{const sim=pickSim();
+  return `${pasos(["Haz el simulacro: tu exposición completa y luego 5 preguntas al azar y 1 inesperada, todo en voz alta.","Califícate y anota tus 3 puntos para pulir.","Arma tu equipo.","Llena tu plan de 72 horas.","Escríbele una carta corta a tu yo del día de la sustentación."])}
+  <div class="card"><h3 class="text-xl">a · Tu simulacro</h3>
+   <p class="font-extrabold mt-3">1 · Tu exposición completa</p><div class="mt-2">${timerHTML("d7",0,"Empezar cronómetro")}</div>
+   <div class="flex justify-between items-center gap-2 flex-wrap mt-5"><p class="font-extrabold">2 · Las preguntas del jurado</p><button class="btn btn-sm btn-ol" data-act="nuevas7">Elegir otras</button></div>
+   <div class="grid gap-3 mt-3">${sim.map((b,i)=>b.parte?qCard(b,{n:i+1}):qCard(b,{n:i+1,inesp:true,key:"i"+INESPERADAS.indexOf(b)})).join("")}</div></div>
+  <div class="card mt-4"><h3 class="text-xl">b · Califícate</h3>${rubrica("r7")}
+   ${campo("d7_p1","Punto para pulir 1","","Decir el p valor con más seguridad.",1)}${campo("d7_p2","Punto para pulir 2","","",1)}${campo("d7_p3","Punto para pulir 3","","",1)}</div>
+  <div class="card mt-4"><h3 class="text-xl">c · Arma tu equipo</h3><div class="mt-3">${lista("d7e",["Mi ropa: elegida y probada","Mis materiales con plan B: presentación en USB, en mi correo y en la nube","Mi lugar y tecnología: laptop cargada, cargador, adaptador; si es virtual, internet, cámara y micrófono probados","Mis documentos: DNI y lo que pida mi universidad"])}</div></div>
+  <div class="card mt-4"><h3 class="text-xl">d · Mi plan de 72 horas</h3>
+   ${campo("p72_3","3 días antes","Repaso mi banco completo en voz alta…","Repaso mi banco completo en voz alta y dejo listas mis diapositivas finales.",2)}
+   ${campo("p72_2","2 días antes","","Hago un simulacro corto y pruebo mi ropa y mi tecnología.",2)}
+   ${campo("p72_1","El día antes","","Repaso suave de mi inicio y mi cierre, dejo todo listo y duermo temprano.",2)}
+   ${campo("p72_m","La mañana del día","","Desayuno ligero, respiración 4 y 6 y leo mi hoja ganadora.",2)}
+   ${campo("p72_30","30 minutos antes","","Llego o me conecto con tiempo, pruebo audio y pantalla y escucho mi audio del día 1.",2)}</div>
+  <div class="card mt-4"><h3 class="text-xl">e · Carta a mi yo del día de la sustentación</h3>
+   ${campo("d7_carta","Querida yo:","Querida yo: hoy…","Querida yo: hoy no vas a improvisar. Ya dijiste tu tesis en voz alta, respondiste, ensayaste y te grabaste. Respira, mira al jurado y cuéntales tu historia. Te lo ganaste.",5)}</div>
+  <div class="card mt-4 text-center"><h3 class="text-xl">Desafío extra · Respiración 4 y 6</h3><p class="muted text-sm">Inhala 4 segundos, exhala 6. Tres veces.</p><div class="breath" id="breath">Lista</div><button class="btn btn-tq" data-act="breath">Empezar</button></div>`}
+};
+function lista(id,items){const v=S.f[id]||[];return items.map((t,i)=>`<label class="chk ${v[i]?"done":""}"><input type="checkbox" data-lst="${id}" data-i="${i}" ${v[i]?"checked":""}><span>${t}</span></label>`).join("")}
+function rubrica(id){const v=S.f[id]||{};const C=["Tiempo","Claridad","Voz","Mirada","Dominio"];const vals=C.map(c=>v[c]).filter(Boolean);
+ return `<div class="grid gap-3 mt-3">${C.map(c=>`<div class="flex items-center justify-between gap-3 flex-wrap"><b>${c}</b><div class="rub flex gap-2">${[1,2,3,4,5].map(n=>`<button class="${v[c]===n?"on":""}" data-rub="${id}" data-c="${c}" data-v="${n}" aria-label="${c} ${n}">${n}</button>`).join("")}</div></div>`).join("")}</div>
+ <p class="mt-3 font-extrabold" style="color:var(--tqd)">${vals.length?`Tu promedio: ${(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)} de 5`:"Marca cada punto para ver tu promedio"}</p>`}
+function repartoHTML(tot,P){return P.map(([n,p])=>{const s=Math.round(tot*60*p/100);return `<div><div class="flex justify-between text-sm font-extrabold"><span>${n}</span><span class="timer" style="font-size:15px">${fmt(s)}</span></div><div class="bar"><i style="width:${p*4}%"></i></div></div>`}).join("")}
+function hojaHTML(){const l=[1,2,3,4,5].map(i=>F("d1_log"+i)).filter(Boolean);
+ if(!F("d1_nuevo")&&!l.length&&!F("d1_trata"))return `<p class="muted text-sm">Cuando llenes tus campos, toca «Armar mi hoja» y léela en voz alta.</p>`;
+ return `<div class="quote">${esc(F("d1_nuevo")||"…")}</div>${l.length?`<p class="font-extrabold mt-3">Lo que ya logré:</p><ul class="list-disc pl-6">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${F("d1_trata")?`<p class="mt-3"><b>${esc(F("d1_trata"))}</b></p>`:""}<p class="quote mt-3" style="font-size:22px;color:var(--gd)">Nadie conoce mi tesis mejor que yo.</p>`}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickInesp(d,n){if(!S.f["in"+d]){S.f["in"+d]=shuffle(INESPERADAS.map((_,i)=>i)).slice(0,n);save()}return S.f["in"+d].map(i=>INESPERADAS[i])}
+function pickSim(){if(!S.f.sim){S.f.sim={b:shuffle(BANCO.map(b=>b.id)).slice(0,5),i:Math.floor(Math.random()*INESPERADAS.length)};save()}return [...S.f.sim.b.map(id=>BANCO.find(b=>b.id===id)),INESPERADAS[S.f.sim.i]]}
+
+/* ============ PANTALLAS ============ */
+const app=document.getElementById("app");
+let view="bienvenida",diaN=1,bloque=0,prodCerrado={};
+
+function render(){
+  document.getElementById("nav").hidden=!S.inicio;
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",(b.dataset.go==="hoy"&&view==="dia")||(b.dataset.go==="inicio"&&view==="bienvenida")||b.dataset.go===view));
+  app.innerHTML=({bienvenida:vBienvenida,mapa:vMapa,dia:vDia,cuaderno:vCuaderno,meta:vMeta})[view]()+waFooter();
+  window.scrollTo({top:0,behavior:"instant"});
+  const on=document.querySelector(".steps .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+}
+function go(v,n){
+  if(v==="hoy"){diaN=hoyN();v=estado(diaN)==="open"||estado(diaN)==="done"?"dia":"mapa";if(v==="dia")bloque=0}
+  if(v==="inicio")v="bienvenida";
+  if(v==="dia"&&n){diaN=n;bloque=0}
+  if(!S.inicio)v="bienvenida";
+  view=v;try{history.replaceState(null,"","#"+(v==="dia"?"dia-"+diaN:v==="bienvenida"?"inicio":v))}catch(e){}
+  render();
+}
+
+function vBienvenida(){
+  return `<section class="relative overflow-hidden">
+   <div class="blob" style="width:300px;height:300px;background:#bfe7e3;top:-80px;left:-80px"></div>
+   <div class="blob" style="width:260px;height:260px;background:#ffdca0;top:120px;right:-90px;animation-delay:-5s"></div>
+   <div class="blob" style="width:220px;height:220px;background:#d4efe9;bottom:-60px;left:30%;animation-delay:-9s"></div>
+   <div class="wrap relative py-10 fade">
+    <div class="flex items-center gap-2 mb-6"><span class="pill p-eq">Kit de Sustentación Exitosa</span><span class="pill p-ent">Método SESE</span></div>
+    <h1 class="text-[40px] sm:text-[52px] font-extrabold">Reto 7 días para una sustentación exitosa</h1>
+    <p class="baloo text-2xl mt-3" style="color:var(--tqd)">Paso a paso, día a día: tu sustentación exitosa empieza hoy</p>
+    <div class="my-6">${mapaSVG(true)}</div>
+    <div class="card flex gap-4 items-start">${avatar(64)}<div><p class="quote">¡Hola! Soy Sandra ✨</p>
+     <p class="mt-1">Durante 7 días vamos a entrenar juntas, como una corredora antes de su maratón. En 20 a 40 minutos diarios pasas de leer tu tesis sin rumbo a <b>explicarla en voz alta, responder al jurado y hacer tu simulacro</b>.</p></div></div>
+    <div class="grid sm:grid-cols-3 gap-3 mt-4">
+     ${[["Una misión por día","Cada día se abre una misión: mini clase, tarea práctica y comprobación."],["Todo en voz alta","Leer es ir de copiloto. En este reto, tú manejas."],["El reto te espera","Si un día no pudiste, no pasa nada. No se trata de ser perfecta, se trata de no soltar."]].map((x,i)=>`<div class="card" style="padding:16px"><div class="flex items-center gap-2"><span class="num">${i+1}</span><b class="baloo text-lg">${x[0]}</b></div><p class="text-sm mt-2 muted">${x[1]}</p></div>`).join("")}
+    </div>
+    <form class="card mt-4" id="compromiso" style="border-color:var(--gd)">
+     <h2 class="text-2xl">Mi compromiso</h2>${S.inicio?`<p class="text-sm font-bold mt-1" style="color:var(--tqd)">Ya aceptaste el reto ✨ Llevas ${hechos()} de 7 misiones.</p>`:""}
+     <label class="f" for="nombre">¿Cómo te llamas?</label>
+     <input id="nombre" type="text" required maxlength="40" value="${esc(S.nombre)}" placeholder="Tu nombre, tal como irá en tu certificado">
+     <p class="quote mt-4">«Me comprometo a darle 7 días a mi sustentación.»</p>
+     <button class="btn btn-gd mt-4 w-full sm:w-auto" type="submit">${S.inicio?"Continuar mi reto":"Acepto el reto"}</button>
+     <p class="text-xs muted mt-3">Tu avance se guarda en este navegador y en este dispositivo.</p>
+    </form>
+    <p class="text-sm muted mt-6"><b>Momento ideal:</b> cuando te faltan de 8 a 14 días para sustentar, así te quedan días para repetir tu simulacro y descansar. También sirve como base, aunque aún no tengas fecha.</p>
+   </div></section>`;
+}
+
+function mapaSVG(demo){
+  const P=[[70,90],[250,170],[90,280],[260,380],[80,480],[250,580],[90,680]];const fin=[250,770];
+  let d=`M${P[0][0]} ${P[0][1]}`;[...P.slice(1),fin].forEach((p,i)=>{const a=i===0?P[0]:P[i];const my=(a[1]+p[1])/2;d+=` C${a[0]} ${my},${p[0]} ${my},${p[0]} ${p[1]}`});
+  const st=n=>demo?(n===1?"open":"lock"):estado(n);
+  return `<div class="relative mx-auto" style="max-width:420px">
+  <svg viewBox="0 0 340 820" class="w-full h-auto" role="img" aria-label="Camino de maratón con 7 estaciones">
+   <path d="${d}" fill="none" stroke="#EED9AE" stroke-width="26" stroke-linecap="round"/>
+   <path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
+   ${P.map((p,i)=>{const n=i+1,e=st(n);const fill=e==="done"?"#1B9C9C":e==="open"?"#F5A623":"#fff";const sk=e==="lock"||e==="manana"?"#d8ccb0":"#fff";
+     return `<g ${demo?"":`data-go-dia="${n}" style="cursor:${e==="lock"?"default":"pointer"}"`}>
+      ${e==="open"?`<circle cx="${p[0]}" cy="${p[1]}" r="38" fill="#F5A623" opacity=".18"><animate attributeName="r" values="30;40;30" dur="2.4s" repeatCount="indefinite"/></circle>`:""}
+      <circle cx="${p[0]}" cy="${p[1]}" r="28" fill="${fill}" stroke="${sk}" stroke-width="4"/>
+      ${e==="done"?`<path d="M${p[0]-10} ${p[1]} l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
+       :e==="open"?`<text x="${p[0]}" y="${p[1]+9}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="26" fill="#fff">${n}</text>`
+       :`<rect x="${p[0]-9}" y="${p[1]-3}" width="18" height="14" rx="3" fill="#c9bb98"/><path d="M${p[0]-5} ${p[1]-3}v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#c9bb98" stroke-width="3"/>`}
+      <text x="${p[0]<170?p[0]+40:p[0]-40}" y="${p[1]-4}" text-anchor="${p[0]<170?"start":"end"}" font-family="Baloo 2" font-weight="800" font-size="17" fill="#16324F">Día ${n}</text>
+      <text x="${p[0]<170?p[0]+40:p[0]-40}" y="${p[1]+16}" text-anchor="${p[0]<170?"start":"end"}" font-family="Nunito" font-weight="700" font-size="13" fill="#5b6b7d">${DIAS[i].ins}</text></g>`}).join("")}
+   <g ${demo?"":`data-go-meta="1" style="cursor:pointer"`}><path d="M${fin[0]-6} ${fin[1]+22}V${fin[1]-38}" stroke="#16324F" stroke-width="4" stroke-linecap="round"/>
+    <path d="M${fin[0]-4} ${fin[1]-38}h38v26h-38z" fill="#fff" stroke="#16324F" stroke-width="2"/>
+    ${[0,1,2,3].map(c=>[0,1].map(r=>(c+r)%2?"":`<rect x="${fin[0]-4+c*9.5}" y="${fin[1]-38+r*13}" width="9.5" height="13" fill="#16324F"/>`).join("")).join("")}
+    <text x="${fin[0]-16}" y="${fin[1]+12}" text-anchor="end" font-family="Baloo 2" font-weight="800" font-size="18" fill="#127373">¡Meta!</text></g>
+  </svg></div>`;
+}
+
+function vMapa(){
+  const h=hechos();
+  return `<div class="wrap py-6 fade">
+   <div class="flex items-center gap-3">${avatar(48)}<div><p class="muted text-sm font-bold">Hola, ${esc(S.nombre)} ✨</p><h1 class="text-3xl font-extrabold">Tu mapa del reto</h1></div></div>
+   <div class="card mt-4"><div class="flex justify-between font-extrabold text-sm"><span>${h} de 7 misiones cumplidas</span><span>${Math.round(h/7*100)} %</span></div><div class="bar mt-2"><i style="width:${h/7*100}%"></i></div>
+    <div class="flex flex-wrap gap-2 mt-3"><span class="pill p-men">Mentalidad · día 1</span><span class="pill p-ent">Entrenamiento · días 2 a 6</span><span class="pill p-eq">Equipo · día 7</span></div></div>
+   ${avisoManana()}
+   <div class="mt-2">${mapaSVG(false)}</div>
+   <h2 class="text-2xl mt-2">Tus insignias</h2>
+   <div class="grid grid-cols-4 sm:grid-cols-7 gap-3 mt-3">${DIAS.map(d=>`<div class="text-center badge">${badge(d.n,64,D(d.n).done)}<p class="text-[12px] font-extrabold leading-tight mt-1 ${D(d.n).done?"":"muted"}">${d.ins}</p></div>`).join("")}</div>
+  </div>`;
+}
+function avisoManana(){
+  const n=hoyN();if(estado(n)!=="manana")return "";
+  return `<div class="card mt-4" style="background:var(--mt);border-color:#bfe3df"><p class="font-extrabold">Tu misión del día ${n} se abre mañana ✨</p><p class="text-sm mt-1">Así tu cabeza descansa y fija lo que entrenaste hoy. ¿Te falta poco para sustentar?</p><button class="btn btn-sm btn-ol mt-3" data-adelantar="${n}">Abrir la misión ahora</button></div>`;
+}
+
+const BLOQ=["Calentamiento","La mini clase","Tu misión","Comprueba","Meta del día"];
+function vDia(){
+  const d=DIAS[diaN-1],st=D(diaN),[pn,pc]=PASO[d.paso];
+  const top=`<div class="flex items-center justify-between gap-2 no-print"><button class="btn btn-sm btn-ol" data-go="mapa">← Mapa</button><span class="pill ${pc}">${pn}</span></div>
+   <div class="flex items-center gap-4 mt-4"><div class="badge flex-none">${badge(d.n,72,st.done)}</div><div><p class="muted font-extrabold text-sm">Día ${d.n} de 7 · ${d.min} min · Insignia: ${d.ins}</p><h1 class="text-[28px] sm:text-[36px] font-extrabold">${d.t}</h1></div></div>
+   <div class="steps mt-4" role="tablist">${BLOQ.map((b,i)=>`<button role="tab" class="${i===bloque?"on":""} ${(i<bloque||st.done)&&i!==bloque?"ok":""}" data-bloque="${i}" ${i===4&&!st.done?"disabled style='opacity:.5'":""}>${i+1} · ${b}</button>`).join("")}</div>`;
+  let body="";
+  if(bloque===0){body=`<div class="card"><p class="muted font-extrabold text-sm">1 minuto</p><p class="quote mt-1">«${d.frase}»</p>
+    <h3 class="text-xl mt-5">${d.n===1?"¿Cómo llegas hoy?":"¿Cómo te sentiste ayer?"}</h3>
+    <div class="grid grid-cols-5 gap-2 mt-3">${FACES.map((f,i)=>`<button class="face ${st.mood===i?"on":""}" data-mood="${i}">${face(i)}<span>${f[0]}</span></button>`).join("")}</div>
+    ${st.mood!=null?`<p class="mt-3 text-sm font-bold" style="color:var(--tqd)">${st.mood<2?"Gracias por decirlo. Hoy vamos paso a paso, y eso basta ✨":st.mood===2?"Perfecto. Un paso más hoy y ya se nota ✨":"¡Qué bien! Usa esa energía para la misión de hoy ✨"}</p>`:""}</div>`}
+  if(bloque===1){body=`<div class="card"><p class="muted font-extrabold text-sm">3 a 5 minutos de lectura</p><div class="mt-2 grid gap-3 text-[17px]">${d.clase}</div></div>
+    <div class="aja mt-4"><p class="font-extrabold text-sm" style="color:#8a5a00">Momento ajá</p><p class="quote mt-1">${d.aja}</p></div>`}
+  if(bloque===2){body=`<p class="muted font-extrabold text-sm">15 a 30 minutos · con la tesis de ejemplo al lado</p>${MISION[d.n]()}
+    <div class="card mt-4" style="border-style:dashed"><p class="font-extrabold">Desafío extra <span class="muted text-sm">(opcional)</span></p><p class="mt-1">${d.extra}</p>
+     <label class="chk mt-3 ${st.extra?"done":""}"><input type="checkbox" data-extra="1" ${st.extra?"checked":""}><span>Lo hice</span></label></div>`}
+  if(bloque===3){const all=d.comp.every((_,i)=>st.checks[i]);const extraInfo=diaN===4?`<div class="mb-3">${semResumen(banco(4))}</div>`:diaN===5?`<div class="mb-3">${semResumen(BANCO)}</div>`:"";
+    body=`<div class="card"><p class="muted font-extrabold text-sm">2 minutos</p><h3 class="text-2xl mt-1">Lo logré si...</h3><div class="mt-3">${extraInfo}${d.comp.map((c,i)=>`<label class="chk ${st.checks[i]?"done":""}"><input type="checkbox" data-chk="${i}" ${st.checks[i]?"checked":""}><span>${c}</span></label>`).join("")}</div>
+     ${st.done?`<p class="font-extrabold mt-3" style="color:var(--tq)">Día cumplido ✓</p>`:`<button class="btn btn-gd mt-3 w-full sm:w-auto" data-act="completar" ${all?"":"disabled"}>Completar el día ${d.n}</button>${all?"":`<p class="text-sm muted mt-2">Marca todo para cerrar tu día. Si hoy no llegas, no pasa nada: el reto te espera.</p>`}`}</div>`}
+  if(bloque===4){const p=d.prod;body=`<div class="card text-center" style="border-color:var(--gd)">
+    <div class="badge inline-block">${badge(d.n,120)}</div><p class="muted font-extrabold text-sm mt-2">Ganaste la insignia</p><h2 class="text-3xl">${d.ins}</h2>
+    <div class="flex gap-3 items-start text-left mt-5 card" style="background:var(--cr);border:0">${avatar(48)}<p class="quote" style="font-size:24px">${d.msg}</p></div>
+    ${d.manana?`<div class="text-left mt-4"><p class="font-extrabold">Mañana, día ${d.n+1}: ${DIAS[d.n].t}</p><p class="muted mt-1">${d.manana}</p></div>`:""}
+    <div class="flex flex-wrap gap-2 justify-center mt-5">${d.n<7?`<button class="btn btn-tq" data-go="mapa">Ver mi mapa</button>`:`<button class="btn btn-gd" data-go="meta">Ir a mi meta</button>`}<button class="btn btn-ol" data-go="cuaderno">Mi cuaderno</button></div></div>
+    ${prodCerrado[d.n]?"":`<div class="card mt-4 relative" style="padding:16px"><button class="absolute top-2 right-3 text-xl muted" data-cerrar="${d.n}" aria-label="Cerrar">×</button>
+     <p class="text-xs font-extrabold muted">Para profundizar esta misión</p>
+     <p class="mt-1"><b>Por tu cuenta:</b> ${p.tool.join(" · ")}</p><p class="mt-1"><b>Acompañada:</b> ${p.serv}</p>
+     <a class="btn btn-sm btn-ol mt-3" target="_blank" rel="noopener" href="${waUrl(p.wa)}">Quiero saber más</a></div>`}`}
+  const nav=bloque<3?`<div class="flex justify-between mt-5 no-print">${bloque>0?`<button class="btn btn-ol" data-bloque="${bloque-1}">← Atrás</button>`:"<span></span>"}<button class="btn btn-tq" data-bloque="${bloque+1}">Siguiente: ${BLOQ[bloque+1]} →</button></div>`
+   :bloque===3?`<div class="flex justify-start mt-5"><button class="btn btn-ol" data-bloque="2">← Volver a mi misión</button></div>`:"";
+  return `<div class="wrap py-6">${top}<div class="mt-4 fade">${body}</div>${nav}</div>`;
+}
+
+function vCuaderno(){
+  const sec=(t,html)=>html?`<div class="card nb-sec"><h2 class="text-2xl mb-2">${t}</h2>${html}</div>`:"";
+  const fila=(l,v)=>v?`<p class="mt-2"><b>${l}:</b> ${esc(v)}</p>`:"";
+  const lg=[1,2,3,4,5].map(i=>F("d1_log"+i)).filter(Boolean);
+  const hoja=[fila("Lo que me preocupaba",F("d1_preoc")),fila("Mi pensamiento anterior",F("d1_pens")),fila("Mi nuevo pensamiento",F("d1_nuevo")),lg.length?`<p class="mt-2"><b>Lo que ya logré:</b> ${lg.map(esc).join(" · ")}</p>`:"",fila("Mi tesis trata de",F("d1_trata"))].join("");
+  const mapa=MAPA.map(([k,l])=>fila(l,F("map_"+k))).join("");
+  const t3=[F("d2_f1"),F("d2_f2"),F("d2_f3")].filter(Boolean).map(esc).join(" ");
+  const ini=[F("d3_i1"),F("d3_i2"),F("d3_i3")].filter(Boolean).map(esc).join(" ");
+  const cie=[F("d3_c1"),F("d3_c2"),F("d3_c3")].filter(Boolean).map(esc).join(" ");
+  const resp=BANCO.filter(b=>(S.q[b.id]||{}).nota||(S.q[b.id]||{}).luz).map(b=>{const s=S.q[b.id];const L={g:"Verde",y:"Amarillo",n:"Gris"}[s.luz||"n"];return `<div class="mt-3"><p class="font-extrabold">${esc(b.q)} <span class="text-xs muted">(${L})</span></p>${s.nota?`<p>${esc(s.nota)}</p>`:""}</div>`}).join("");
+  const r=id=>{const v=S.f[id];if(!v)return "";return `<p class="mt-2"><b>${id==="r6"?"Ensayo general":"Simulacro"}:</b> ${Object.entries(v).map(([k,n])=>`${k} ${n}/5`).join(" · ")}</p>`};
+  const notas=[r("r6"),fila("Lo que voy a mejorar",F("d6_mejorar")),r("r7"),fila("Punto para pulir 1",F("d7_p1")),fila("Punto para pulir 2",F("d7_p2")),fila("Punto para pulir 3",F("d7_p3"))].join("");
+  const plan=[["p72_3","3 días antes"],["p72_2","2 días antes"],["p72_1","El día antes"],["p72_m","La mañana del día"],["p72_30","30 minutos antes"]].map(([k,l])=>fila(l,F(k))).join("");
+  const moods=DIAS.filter(d=>D(d.n).mood!=null).map(d=>`<div class="text-center"><div style="width:36px;margin:auto">${face(D(d.n).mood)}</div><span class="text-xs font-bold">Día ${d.n}</span></div>`).join("");
+  const body=[sec("Mi hoja ganadora",hoja),sec("Mi mapa del hilo conductor",mapa),sec("Mi tesis en 3 frases",t3?`<p class="quote" style="font-size:22px">${t3}</p>`:""),
+   sec("Mi inicio y mi cierre",(ini?`<p><b>Inicio:</b> ${ini}</p>`:"")+(cie?`<p class="mt-2"><b>Cierre:</b> ${cie}</p>`:"")),sec("Mis respuestas al jurado",resp),
+   sec("Mis notas de los ensayos",notas),sec("Mi plan de 72 horas",plan),sec("Carta a mi yo del día de la sustentación",F("d7_carta")?`<p class="quote" style="font-size:22px">${esc(F("d7_carta"))}</p>`:""),
+   sec("Cómo me fui sintiendo",moods?`<div class="flex gap-3 flex-wrap">${moods}</div>`:"")].join("");
+  return `<div class="wrap py-6 fade">
+   <div class="print-only"><h1 style="font-size:28px">Mi cuaderno · Reto 7 días para una sustentación exitosa</h1><p>${esc(S.nombre)}</p><hr style="margin:10px 0"></div>
+   <div class="flex items-center justify-between gap-3 flex-wrap no-print"><div><p class="muted text-sm font-bold">Todo lo que escribiste, junto</p><h1 class="text-3xl font-extrabold">Mi cuaderno</h1></div><button class="btn btn-gd" data-act="imprimir">Imprimir o guardar en PDF</button></div>
+   <div class="mt-4">${body||`<div class="card text-center"><p class="quote">Tu cuaderno se va llenando con cada misión ✨</p><p class="muted mt-2">Empieza tu día 1 y aquí verás tu hoja ganadora.</p><button class="btn btn-tq mt-4" data-go="hoy">Ir a mi misión de hoy</button></div>`}</div></div>`;
+}
+
+function vMeta(){
+  if(!D(7).done)return `<div class="wrap py-10 text-center fade"><div class="card">${mapaSVG(false).replace('max-width:420px','max-width:220px')}<h1 class="text-3xl">Tu meta te espera</h1><p class="muted mt-2">Cuando completes el día 7, aquí recibes tu certificado de reto cumplido.</p><button class="btn btn-tq mt-4" data-go="hoy">Seguir mi reto</button></div></div>`;
+  return `<div class="wrap py-6 fade text-center">
+   <p class="pill p-eq">¡Reto cumplido!</p><h1 class="text-[36px] sm:text-[48px] font-extrabold mt-3">${esc(S.nombre)}, llegaste a la meta</h1>
+   <p class="muted mt-2 text-lg">Entendiste tu tesis, sabes qué decir, practicaste en voz alta y hiciste tu simulacro.</p>
+   <div class="flex justify-center flex-wrap gap-2 mt-5">${DIAS.map(d=>badge(d.n,42)).join("")}</div>
+   <div class="card mt-6" style="padding:12px"><canvas id="cert" width="1600" height="1000" class="w-full h-auto rounded-xl"></canvas></div>
+   <div class="flex flex-wrap gap-2 justify-center mt-4"><button class="btn btn-gd" data-act="descargar">Descargar mi certificado</button><button class="btn btn-ol" data-act="compartir">Compartir</button></div>
+   <p id="certmsg" class="text-sm muted mt-2"></p>
+   <h2 class="text-3xl mt-10">¿Y ahora qué?</h2><p class="muted mt-1">Tres caminos claros hasta tu sustentación:</p>
+   <div class="grid sm:grid-cols-3 gap-3 mt-4 text-left">
+    ${[["Sigue practicando cada día","Con el Planificador para una sustentación exitosa ordenas tu práctica diaria hasta tu fecha.","Ir al Planificador",CONFIG.linkPlanificador||waUrl("Hola, terminé el Reto 7 días y quiero el Planificador para una sustentación exitosa")],
+       ["Recorre el método completo","Con la Ruta SESE ves los 3 pasos del método, de principio a fin.","Ir a la Ruta SESE",CONFIG.linkRutaSese||waUrl("Hola, terminé el Reto 7 días y quiero la Ruta SESE")],
+       ["Prepárate acompañada","Con la preparación integral trabajamos tu sesión personalizada, tu balotario, tu guion y tus diapositivas.","Escríbeme por WhatsApp",waUrl("Hola, terminé el Reto 7 días y quiero prepararme contigo")]]
+     .map((c,i)=>`<div class="card flex flex-col"><span class="num">${i+1}</span><h3 class="text-xl mt-2">${c[0]}</h3><p class="text-sm muted mt-1 flex-1">${c[1]}</p><a class="btn btn-sm ${i===2?"btn-gd":"btn-tq"} mt-3" target="_blank" rel="noopener" href="${c[3]}">${c[2]}</a></div>`).join("")}</div>
+   <div class="flex gap-3 items-start text-left card mt-6">${avatar(56)}<p class="quote">Ahora, a cuidarte para tu carrera. Lo que entrenaste, ya es tuyo ✨</p></div>
+  </div>`;
+}
+
+/* ============ CERTIFICADO (canvas, sin librerías) ============ */
+async function drawCert(){
+  const c=document.getElementById("cert");if(!c)return;const x=c.getContext("2d");
+  try{await Promise.all(["800 60px 'Baloo 2'","700 30px Nunito","700 80px Caveat"].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1600,H=1000;x.fillStyle="#FFF8E7";x.fillRect(0,0,W,H);
+  x.strokeStyle="#F5A623";x.lineWidth=6;rr(x,40,40,W-80,H-80,36);x.stroke();
+  x.strokeStyle="#EED9AE";x.lineWidth=2;rr(x,62,62,W-124,H-124,28);x.stroke();
+  x.fillStyle="#1B9C9C";x.globalAlpha=.12;x.beginPath();x.arc(120,880,220,0,7);x.fill();x.fillStyle="#F5A623";x.beginPath();x.arc(1500,110,200,0,7);x.fill();x.globalAlpha=1;
+  // logo
+  x.fillStyle="#1B9C9C";x.beginPath();x.arc(800,150,44,0,7);x.fill();x.fillStyle="#fff";x.font="800 52px 'Baloo 2'";x.textAlign="center";x.fillText("S",800,168);
+  x.fillStyle="#127373";x.font="800 26px Nunito";x.fillText("SUSTENTACIÓN EXITOSA · MÉTODO SESE",800,232);
+  x.fillStyle="#16324F";x.font="800 64px 'Baloo 2'";x.fillText("Certificado de reto cumplido",800,330);
+  x.fillStyle="#5b6b7d";x.font="700 30px Nunito";x.fillText("Se otorga a",800,400);
+  let s=110;x.font=`700 ${s}px Caveat`;while(x.measureText(S.nombre).width>1200&&s>50){s-=6;x.font=`700 ${s}px Caveat`}
+  x.fillStyle="#127373";x.fillText(S.nombre||"Tesista",800,505);
+  x.strokeStyle="#F5A623";x.lineWidth=3;x.beginPath();x.moveTo(420,530);x.lineTo(1180,530);x.stroke();
+  x.fillStyle="#16324F";x.font="700 34px Nunito";x.fillText("Completó el Reto 7 días para una sustentación exitosa",800,600);
+  x.fillStyle="#5b6b7d";x.font="600 26px Nunito";x.fillText("7 misiones: mentalidad, entrenamiento y equipo",800,645);
+  for(let i=0;i<7;i++){const cx=800+(i-3)*74;x.fillStyle=i===0?"#127373":i===6?"#1B9C9C":"#F5A623";x.beginPath();x.arc(cx,720,26,0,7);x.fill();x.fillStyle="#fff";x.font="800 26px 'Baloo 2'";x.fillText(i+1,cx,730)}
+  const f=new Date(S.fin||Date.now()).toLocaleDateString("es-PE",{day:"numeric",month:"long",year:"numeric"});
+  x.textAlign="left";x.fillStyle="#16324F";x.font="700 24px Nunito";x.fillText(f,200,860);x.strokeStyle="#16324F";x.lineWidth=1.5;x.beginPath();x.moveTo(200,820);x.lineTo(560,820);x.stroke();x.fillStyle="#5b6b7d";x.font="600 20px Nunito";x.fillText("Fecha",200,890);
+  x.textAlign="right";x.fillStyle="#127373";x.font="700 64px Caveat";x.fillText("Sandra",1400,810);x.strokeStyle="#16324F";x.beginPath();x.moveTo(1040,825);x.lineTo(1400,825);x.stroke();
+  x.fillStyle="#16324F";x.font="700 22px Nunito";x.fillText("Sandra · Tesis con Sandra",1400,860);x.fillStyle="#5b6b7d";x.font="600 20px Nunito";x.fillText("Tu entrenadora del reto",1400,890);
+}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+
+/* ============ CONFETI ============ */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.getElementById("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#1B9C9C","#F5A623","#127373","#ffd27a","#7fd3cc"];
+  const ps=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*5,c:cols[Math.floor(Math.random()*5)],vy:2+Math.random()*3,vx:-1+Math.random()*2,a:Math.random()*6,va:-.1+Math.random()*.2}));
+  let t=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++t<200)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+/* ============ EVENTOS ============ */
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.f){S.f[t.dataset.f]=t.value;save();
+    if(t.dataset.f==="d3_min"){const P=[["Título",5],["Realidad problemática",10],["Problema y objetivos",10],["Marco teórico breve",10],["Metodología",20],["Resultados",20],["Discusión",10],["Conclusiones y recomendaciones",15]];const v=Math.max(1,Math.min(90,+t.value||0));document.getElementById("reparto").innerHTML=repartoHTML(v,P)}}
+  if(t.dataset.qn){const k=t.dataset.qn;S.q[k]=S.q[k]||{};S.q[k].nota=t.value;save()}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.chk!=null){D(diaN).checks[+t.dataset.chk]=t.checked;save();render()}
+  if(t.dataset.extra){D(diaN).extra=t.checked;save();t.closest(".chk").classList.toggle("done",t.checked)}
+  if(t.dataset.lst){const a=S.f[t.dataset.lst]=S.f[t.dataset.lst]||[];a[+t.dataset.i]=t.checked;save();t.closest(".chk").classList.toggle("done",t.checked)}
+});
+document.addEventListener("submit",e=>{
+  if(e.target.id==="compromiso"){e.preventDefault();const n=document.getElementById("nombre").value.trim();if(!n){document.getElementById("nombre").focus();return}
+    S.nombre=n;const nuevo=!S.inicio;if(nuevo)S.inicio=hoyStr();save();if(nuevo)confetti();go(nuevo?"mapa":"hoy")}
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-go-dia],[data-go-meta]");if(!b)return;const ds=b.dataset;
+  if(ds.go){go(ds.go);return}
+  if(ds.goDia){const n=+ds.goDia;const s=estado(n);if(s==="open"||s==="done"){go("dia",n)}else if(s==="manana"){go("mapa")}return}
+  if(ds.goMeta){go("meta");return}
+  if(ds.bloque!=null){const n=+ds.bloque;if(n===4&&!D(diaN).done)return;bloque=n;render();return}
+  if(ds.mood!=null){D(diaN).mood=+ds.mood;save();render();return}
+  if(ds.timer){toggleTimer(ds.timer,+ds.seg,b);return}
+  if(ds.treset){resetTimer(ds.treset,+ds.seg);return}
+  if(ds.show){const el=document.getElementById("am_"+ds.show);el.hidden=!el.hidden;b.textContent=el.hidden?"Ver respuesta modelo":"Ocultar respuesta modelo";return}
+  if(ds.luz){const k=ds.k;S.q[k]=S.q[k]||{};S.q[k].luz=ds.luz;save();b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));return}
+  if(ds.rub){S.f[ds.rub]=S.f[ds.rub]||{};S.f[ds.rub][ds.c]=+ds.v;save();const y=scrollY;render();scrollTo(0,y);return}
+  if(ds.voz){S.f.d2_voz=Math.max(S.f.d2_voz||0,+ds.i);save();const y=scrollY;render();scrollTo(0,y);return}
+  if(ds.adelantar){D(+ds.adelantar).adelantar=true;save();go("dia",+ds.adelantar);return}
+  if(ds.cerrar){prodCerrado[ds.cerrar]=1;b.parentElement.remove();return}
+  const a=ds.act;if(!a)return;
+  if(a==="hoja"){document.getElementById("hoja").innerHTML=hojaHTML()}
+  if(a==="coh"||a==="cohej")coherencia(a==="cohej");
+  if(a==="repre"){document.getElementById("repre").hidden=false;b.remove()}
+  if(a==="nuevas5"){delete S.f.in5;save();const y=scrollY;render();scrollTo(0,y)}
+  if(a==="nuevas7"){delete S.f.sim;save();const y=scrollY;render();scrollTo(0,y)}
+  if(a==="breath")respirar(b);
+  if(a==="completar"){const st=D(diaN);st.done=true;st.fecha=hoyStr();if(diaN===7)S.fin=Date.now();save();bloque=4;render();confetti()}
+  if(a==="imprimir"){try{window.print()}catch(err){}}
+  if(a==="descargar"){const c=document.getElementById("cert");try{const l=document.createElement("a");l.download="certificado-reto-7-dias.png";l.href=c.toDataURL("image/png");document.body.appendChild(l);l.click();l.remove()}catch(err){document.getElementById("certmsg").textContent="Mantén presionada la imagen para guardarla."}}
+  if(a==="compartir"){const c=document.getElementById("cert");c.toBlob(async bl=>{const file=new File([bl],"certificado-reto-7-dias.png",{type:"image/png"});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Reto 7 días cumplido",text:"¡Completé el Reto 7 días para una sustentación exitosa! ✨"})}else{document.getElementById("certmsg").textContent="Descarga tu certificado y compártelo en tus redes ✨"}}catch(err){document.getElementById("certmsg").textContent="Descarga tu certificado y compártelo en tus redes ✨"}})}
+});
+
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim()}
+function coherencia(ej){
+  const terms=ej?["teletrabajo","productividad laboral"]:[F("coh_1"),F("coh_2")].map(s=>s.trim()).filter(Boolean);
+  const src=ej?{problema:EJ.problema,objetivo:EJ.objetivo,conclusion:EJ.conclusion}:{problema:F("map_problema"),objetivo:F("map_objetivo"),conclusion:F("map_conclusion")};
+  const out=document.getElementById("cohres");
+  if(!terms.length){out.innerHTML=`<p class="text-sm muted">Escribe al menos un término clave.</p>`;return}
+  if(!ej&&!src.problema&&!src.objetivo&&!src.conclusion){out.innerHTML=`<p class="text-sm muted">Primero llena tu problema, tu objetivo y tu conclusión en tu mapa.</p>`;return}
+  let ok=true;
+  const rows=[["problema","Problema"],["objetivo","Objetivo"],["conclusion","Conclusión"]].map(([k,l])=>{
+    let html=esc(src[k]||"(vacío)");const faltan=[];
+    terms.forEach(t=>{const nt=norm(t);if(norm(src[k]).includes(nt)){const re=new RegExp("("+esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");html=html.replace(re,'<mark class="ok">$1</mark>')}else{faltan.push(t);ok=false}});
+    return `<div class="mt-3"><p class="font-extrabold text-sm">${l} ${faltan.length?`<span style="color:#8a5a00">· no aparece: «${faltan.map(esc).join("», «")}»</span>`:`<span style="color:var(--tq)">· coincide ✓</span>`}</p><p class="text-[15px]">${html}</p></div>`}).join("");
+  out.innerHTML=(ej?`<span class="tag-ej" style="background:var(--mt)">Tesis de ejemplo</span>`:"")+rows+
+   `<div class="${ok?"ej":"aja"} mt-3"><b>${ok?"¡Tus palabras coinciden! Tu hilo conductor está firme ✨":"Revisa las partes marcadas: usa exactamente las mismas palabras de tu título."}</b></div>`;
+}
+function respirar(btn){
+  const el=document.getElementById("breath");btn.disabled=true;let r=0;
+  const ciclo=()=>{if(r++>=3){el.textContent="¡Muy bien!";el.style.transition="transform 1s";el.style.transform="scale(.6)";btn.disabled=false;btn.textContent="Otra vez";return}
+    el.textContent="Inhala 4";el.style.transition="transform 4s ease-in-out";el.style.transform="scale(1)";
+    setTimeout(()=>{el.textContent="Exhala 6";el.style.transition="transform 6s ease-in-out";el.style.transform="scale(.6)";setTimeout(ciclo,6000)},4000)};
+  ciclo();
+}
+
+/* ============ INICIO ============ */
+const obs=new MutationObserver(()=>{if(document.getElementById("cert")&&!document.getElementById("cert").dataset.d){document.getElementById("cert").dataset.d=1;drawCert()}});
+obs.observe(app,{childList:true,subtree:true});
+const h=(location.hash||"").slice(1);
+if(S.inicio){if(h.startsWith("dia-")){const n=+h.slice(4);if(estado(n)==="open"||estado(n)==="done")go("dia",n);else go("mapa")}else if(["mapa","cuaderno","meta","inicio"].includes(h))go(h);else go("mapa")}else render();
+}
+</script>
+</body>
+</html>
